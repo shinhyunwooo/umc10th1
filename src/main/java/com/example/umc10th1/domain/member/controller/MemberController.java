@@ -16,8 +16,17 @@ import org.springframework.web.bind.annotation.RestController;
 public class MemberController {
 
     @PostMapping("/v1/users/me")
-    public ApiResponse<MemberResDTO.GetInfo> toGetInfo(){
+    public ApiResponse<MemberResDTO.GetInfo> toGetInfo() {
         BaseSuccessCode code = MemberSuccessCode.OK;
-        return ApiResponse.onSuccess(code, null);
+
+        MemberResDTO.GetInfo response = MemberResDTO.GetInfo.builder()
+                .name("nickname012")
+                .profileUrl("https://example.com/profile.png")
+                .email("dlapdlf@naver.com")
+                .phoneNumber(null)
+                .point(2500)
+                .build();
+
+        return ApiResponse.onSuccess(code, response);
     }
 }
