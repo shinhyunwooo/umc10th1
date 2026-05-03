@@ -1,4 +1,41 @@
 package com.example.umc10th1.domain.member.dto;
 
+import lombok.Builder;
+import lombok.Getter;
+
+import java.math.BigDecimal;
+
 public class MemberResDTO {
+
+    @Getter
+    @Builder
+    public static class GetMyInfo {
+        private Long memberId;
+        private String email;
+        private String name;
+        private Integer point;
+    }
+
+    @Getter
+    @Builder
+    public static class Login {
+        private Long memberId;
+        private String email;
+        private String name;
+    }
+
+    @Getter
+    @Builder
+    public static class MyMission {
+        private Long missionId;
+        private String status;
+    }
+
+    @Getter
+    @Builder
+    public static class MyReview {
+        private Long reviewId;
+        private String content;
+        private BigDecimal rating;
+    }
 }

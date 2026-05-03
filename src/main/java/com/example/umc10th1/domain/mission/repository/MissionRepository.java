@@ -1,4 +1,14 @@
 package com.example.umc10th1.domain.mission.repository;
 
-public interface MissionRepository {
+import com.example.umc10th1.domain.mission.entity.Mission;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface MissionRepository extends JpaRepository<Mission, Long> {
+
+    List<Mission> findAll();
+
+    List<Mission> findByStoreRegionId(Long regionId);
+
 }
