@@ -1,7 +1,12 @@
 package com.example.umc10th1.domain.mission.exception;
 
-public class MissionException extends RuntimeException {
-    public MissionException(String message) {
-        super(message);
+import com.example.umc10th1.domain.mission.exception.code.MissionErrorCode;
+import com.example.umc10th1.global.apiPayload.exception.ProjectException;
+import lombok.Getter;
+
+@Getter
+public class MissionException extends ProjectException {
+    public MissionException(MissionErrorCode errorCode) {
+        super(errorCode);
     }
 }
