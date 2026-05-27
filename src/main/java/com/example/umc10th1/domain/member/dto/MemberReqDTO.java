@@ -12,10 +12,6 @@ public class MemberReqDTO {
         private Long longTest;
     }
 
-    public record GetInfo(
-            Long id
-    ) {}
-
     public record JoinDto(
             @NotBlank(message = "이메일은 필수입니다.")
             @Email(message = "올바른 이메일 형식이어야 합니다.")
@@ -30,5 +26,14 @@ public class MemberReqDTO {
             String phoneNumber,
             String gender,
             String address
+    ) {}
+
+    public record LoginDto(
+            @NotBlank(message = "이메일은 필수입니다.")
+            @Email(message = "올바른 이메일 형식이어야 합니다.")
+            String email,
+
+            @NotBlank(message = "비밀번호는 필수입니다.")
+            String password
     ) {}
 }

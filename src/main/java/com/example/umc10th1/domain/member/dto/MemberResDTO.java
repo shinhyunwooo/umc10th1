@@ -1,26 +1,29 @@
 package com.example.umc10th1.domain.member.dto;
 
 import lombok.Builder;
-import java.time.LocalDateTime;
 
 public class MemberResDTO {
+
     @Builder
-    public record GetInfo(
-            String name,
-            String profileUrl,
-            String email,
-            String phoneNumber,
-            Integer point
+    public record JoinResultDto(
+            Long memberId
     ) {}
+
     @Builder
-    public record JoinResultDto(Long memberId, LocalDateTime createdAt) {}
+    public record LoginResultDto(
+            Long memberId,
+            String email,
+            String name,
+            String accessToken
+    ) {}
 
     @Builder
     public record MyPageDto(
-            String nickname,
-            String profileUrl,
+            Long memberId,
             String email,
+            String name,
             String phoneNumber,
+            String profileUrl,
             Integer point
     ) {}
 }

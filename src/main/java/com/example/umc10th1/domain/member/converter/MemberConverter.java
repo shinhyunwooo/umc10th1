@@ -5,13 +5,14 @@ import com.example.umc10th1.domain.member.entity.Member;
 
 public class MemberConverter {
 
-    public static MemberResDTO.GetInfo toGetInfo(Member member) {
-        return MemberResDTO.GetInfo.builder()
+    public static MemberResDTO.MyPageDto toMyPageDto(Member member) {
+        return MemberResDTO.MyPageDto.builder()
+                .memberId(member.getMemberId())
                 .email(member.getEmail())
                 .name(member.getName())
-                .point(member.getPoint())
                 .phoneNumber(member.getPhoneNumber())
                 .profileUrl(member.getProfileUrl())
+                .point(member.getPoint())
                 .build();
     }
 }

@@ -1,13 +1,17 @@
 package com.example.umc10th1.global.security;
 
 import com.example.umc10th1.domain.member.entity.Member;
+import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+
 import java.util.Collection;
 import java.util.List;
 
+@Getter
 public class AuthMember implements UserDetails {
+
     private final Member member;
 
     public AuthMember(Member member) {
@@ -16,7 +20,8 @@ public class AuthMember implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority(member.getRole()));
+        String role = member.getRole() == null ? "ROLE_USER" : member.getRole();
+        return List.of(new SimpleGrantedAuthority(role));
     }
 
     @Override
@@ -30,14 +35,22 @@ public class AuthMember implements UserDetails {
     }
 
     @Override
-    public boolean isAccountNonExpired() { return true; }
+    public boolean isAccountNonExpired() {
+        return true;
+    }
 
     @Override
-    public boolean isAccountNonLocked() { return true; }
+    public boolean isAccountNonLocked() {
+        return true;
+    }
 
     @Override
-    public boolean isCredentialsNonExpired() { return true; }
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
 
     @Override
-    public boolean isEnabled() { return true; }
+    public boolean isEnabled() {
+        return true;
+    }
 }
