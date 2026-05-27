@@ -1,0 +1,22 @@
+package com.example.umc10th1.global.apiPayload.exception;
+
+import com.example.umc10th1.domain.mission.exception.code.MissionErrorCode;
+import com.example.umc10th1.global.apiPayload.ApiResponse;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public class GeneralExceptionAdvice {
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ApiResponse<String> handleValidationException(MethodArgumentNotValidException e) {
+        String errorMessage = e.getBindingResult().getFieldError().getDefaultMessage();
+        return ApiResponse.onFailure(MissionErrorCode.MISSION_NOT_FOUND, errorMessage);
+    }
+
+    @ExceptionHandler(ProjectException.class)
+    public ApiResponse<Object> handleProjectException(ProjectException e) {
+        return ApiResponse.onFailure(e.getErrorCode(), null);
+    }
+}
